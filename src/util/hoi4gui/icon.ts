@@ -21,6 +21,8 @@ export async function renderIcon(icon: HOIPartial<IconType>, parentInfo: ParentI
     }
 
     const scale = icon.scale ?? 1;
+    const frame = icon.frame ?? 1;
+    const frameIndex = Number.isInteger(frame) && frame >= 1 && frame <= image.noOfFrames ? frame - 1 : 0;
 
     return `<div
     start="${icon._token?.start}"
@@ -35,6 +37,6 @@ export async function renderIcon(icon: HOIPartial<IconType>, parentInfo: ParentI
             height: ${image.height * scale}px;
         `)}
     ">
-        ${renderSprite({x: 0, y: 0}, image, image, icon.frame ?? 0, scale, options)}
+        ${renderSprite({x: 0, y: 0}, image, image, frameIndex, scale, options)}
     </div>`;
 }
