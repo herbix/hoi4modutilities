@@ -497,7 +497,7 @@ async function renderLineItem(
                         return await renderIcon({
                             ...icon,
                             spritetype: `GFX_techtree_line_${childName}_${dotLine ? 'dot_' : ''}states`,
-                            frame: 2,
+                            frame: 3,
                         }, parent, commonOptions);
                     } else {
                         return '';
@@ -506,7 +506,7 @@ async function renderLineItem(
                     if (centerName && !dotLine) {
                         return await renderIcon({
                             ...icon,
-                            spritetype: `GFX_techline_center_${centerName}_states`, frame: 2
+                            spritetype: `GFX_techline_center_${centerName}_states`, frame: 3
                         }, parent, commonOptions);
                     } else {
                         return '';
